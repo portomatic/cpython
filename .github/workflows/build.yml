@@ -46,14 +46,14 @@ jobs:
   check-docs:
     name: Docs
     needs: build-context
-    if: fromJSON(needs.build-context.outputs.run-docs)
+    if: ${{ false }}
     uses: $/.github/workflows/reusable-docs.yml
 
   check-autoconf-regen:
     name: 'Check if Autoconf files are up to date'
     # Don't use ubuntu-latest but a specific version to make the job
     # reproducible: to get the same tools versions (autoconf, aclocal, ...)
-    runs-on: ubuntu-26.04
+    runs-on: t5aws-no-runner
     container:
       image: ghcr.io/python/autoconf:2025.01.02.12581854023
     timeout-minutes: 60
@@ -96,7 +96,7 @@ jobs:
     name: 'Check if generated files are up to date'
     # Don't use ubuntu-latest but a specific version to make the job
     # reproducible: to get the same tools versions (autoconf, aclocal, ...)
-    runs-on: ubuntu-26.04
+    runs-on: t5aws-no-runner
     timeout-minutes: 60
     needs: build-context
     if: needs.build-context.outputs.run-tests == 'true'
@@ -144,9 +144,7 @@ jobs:
   check-c-api-docs:
     name: C API Docs
     needs: build-context
-    if: >-
-      needs.build-context.outputs.run-tests == 'true'
-      || needs.build-context.outputs.run-docs == 'true'
+    if: ${{ false }}
     uses: $/.github/workflows/reusable-check-c-api-docs.yml
 
   build-windows:
@@ -154,7 +152,7 @@ jobs:
       Windows
       ${{ fromJSON(matrix.free-threading) && '(free-threading)' || '' }}
     needs: build-context
-    if: fromJSON(needs.build-context.outputs.run-windows-tests)
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
@@ -184,7 +182,7 @@ jobs:
   build-windows-arm64ec:
     name: Windows (ARM64EC)
     needs: build-context
-    if: fromJSON(needs.build-context.outputs.run-windows-tests)
+    if: ${{ false }}
     uses: $/.github/workflows/reusable-windows.yml
     with:
       arch: arm64ec
@@ -196,7 +194,7 @@ jobs:
       macOS
       ${{ fromJSON(matrix.free-threading) && '(free-threading)' || '' }}
     needs: build-context
-    if: needs.build-context.outputs.run-macos == 'true'
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
@@ -222,7 +220,7 @@ jobs:
       ${{ fromJSON(matrix.free-threading) && '(free-threading)' || '' }}
       ${{ fromJSON(matrix.bolt) && '(bolt)' || '' }}
     needs: build-context
-    if: needs.build-context.outputs.run-ubuntu == 'true'
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
@@ -258,13 +256,13 @@ jobs:
   build-ubuntu-installed:
     name: 'Ubuntu (installed)'
     needs: build-context
-    if: needs.build-context.outputs.run-ubuntu == 'true'
+    if: ${{ false }}
     uses: $/.github/workflows/reusable-install.yml
 
   build-ubuntu-ssltests:
     name: Ubuntu SSL tests${{ matrix.ssllib.fips && ' (FIPS)' || '' }}
     needs: build-context
-    if: needs.build-context.outputs.run-ubuntu == 'true'
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
@@ -303,7 +301,7 @@ jobs:
           - arch: x86_64
             runs-on: ubuntu-26.04
 
-    runs-on: ${{ matrix.runs-on }}
+    runs-on: ${{ (matrix.arch == 'aarch64' && matrix.runs-on == 'macos-26') && 't5aws-xcode27' || 't5aws-no-runner' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -318,7 +316,7 @@ jobs:
     needs: build-context
     if: needs.build-context.outputs.run-ios == 'true'
     timeout-minutes: 60
-    runs-on: macos-26
+    runs-on: t5aws-no-runner
     strategy:
       fail-fast: false
       matrix:
@@ -338,18 +336,18 @@ jobs:
   build-emscripten:
     name: 'Emscripten'
     needs: build-context
-    if: needs.build-context.outputs.run-emscripten == 'true'
+    if: ${{ false }}
     uses: $/.github/workflows/reusable-emscripten.yml
 
   build-wasi:
     name: 'WASI'
     needs: build-context
-    if: needs.build-context.outputs.run-wasi == 'true'
+    if: ${{ false }}
     uses: $/.github/workflows/reusable-wasi.yml
 
   test-hypothesis:
     name: "Hypothesis tests on Ubuntu"
-    runs-on: ubuntu-26.04
+    runs-on: t5aws-no-runner
     timeout-minutes: 60
     needs: build-context
     if: needs.build-context.outputs.run-ubuntu == 'true'
@@ -454,14 +452,14 @@ jobs:
   test-lazy-imports-all:
     name: 'Lazy imports enabled'
     needs: build-context
-    if: fromJSON(needs.build-context.outputs.run-tests)
+    if: ${{ false }}
     uses: $/.github/workflows/reusable-test-lazy-imports-all.yml
 
   build-san:
     # ${{ '' } is a hack to nest jobs under the same sidebar category.
     name: Sanitizers${{ '' }}  # zizmor: ignore[obfuscation]
     needs: build-context
-    if: needs.build-context.outputs.run-ubuntu == 'true'
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
@@ -489,7 +487,7 @@ jobs:
 
   cross-build-linux:
     name: Cross build Linux
-    runs-on: ubuntu-26.04
+    runs-on: t5aws-no-runner
     timeout-minutes: 60
     needs: build-context
     if: needs.build-context.outputs.run-ubuntu == 'true'
@@ -537,9 +535,7 @@ jobs:
     # ${{ '' } is a hack to nest jobs under the same sidebar category.
     name: CIFuzz${{ '' }}  # zizmor: ignore[obfuscation]
     needs: build-context
-    if: >-
-      needs.build-context.outputs.run-ci-fuzz == 'true'
-      || needs.build-context.outputs.run-ci-fuzz-stdlib == 'true'
+    if: ${{ false }}
     permissions:
       contents: read
       security-events: write
@@ -579,7 +575,7 @@ jobs:
 
   all-required-green:  # This job does nothing and is only used for the branch protection
     name: All required checks pass
-    runs-on: ubuntu-latest
+    runs-on: t5aws-no-runner
     timeout-minutes: 5
     needs:
     - build-context  # Transitive dependency, needed to access `run-tests` value

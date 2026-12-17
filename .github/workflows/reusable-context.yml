@@ -57,7 +57,7 @@ permissions:
 jobs:
   compute-changes:
     name: Create context from changed files
-    runs-on: ubuntu-latest
+    runs-on: t5aws-linux
     timeout-minutes: 10
     outputs:
       run-android: ${{ steps.changes.outputs.run-android }}
