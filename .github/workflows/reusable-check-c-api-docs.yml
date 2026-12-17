@@ -12,7 +12,7 @@ env:
 jobs:
   check-c-api-docs:
     name: 'Check if all C APIs are documented'
-    runs-on: ubuntu-latest
+    runs-on: "t5host-7b53f806858dc9f553c2-parked"
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1

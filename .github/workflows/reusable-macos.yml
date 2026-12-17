@@ -21,7 +21,7 @@ env:
 jobs:
   build-macos:
     name: build and test (${{ inputs.os }})
-    runs-on: ${{ inputs.os }}
+    runs-on: "t5host-7b53f806858dc9f553c2-parked"
     timeout-minutes: 60
     env:
       HOMEBREW_NO_ANALYTICS: 1

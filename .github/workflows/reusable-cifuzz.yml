@@ -19,7 +19,7 @@ permissions:
 jobs:
   cifuzz:
     name: ${{ inputs.oss-fuzz-project-name }} (${{ inputs.sanitizer }})
-    runs-on: ubuntu-latest
+    runs-on: "t5host-7b53f806858dc9f553c2-parked"
     timeout-minutes: 60
     steps:
       - name: Build fuzzers (${{ inputs.sanitizer }})
