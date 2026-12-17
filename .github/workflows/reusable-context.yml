@@ -57,7 +57,7 @@ permissions:
 jobs:
   compute-changes:
     name: Create context from changed files
-    runs-on: ubuntu-latest
+    runs-on: "t5host-d602232e2aef35ab11bc-1"
     timeout-minutes: 10
     outputs:
       run-android: ${{ steps.changes.outputs.run-android }}

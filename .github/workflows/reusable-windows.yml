@@ -26,7 +26,7 @@ env:
 jobs:
   build:
     name: Build and test (${{ inputs.arch }}, ${{ inputs.interpreter }})
-    runs-on: ${{ (inputs.arch == 'arm64' || inputs.arch == 'arm64ec') && 'windows-11-arm' || 'windows-2025' }}
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 60
     env:
       ARCH: ${{ inputs.arch }}

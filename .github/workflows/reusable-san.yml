@@ -27,7 +27,7 @@ jobs:
         && ' (free-threading)'
         || ''
       }}
-    runs-on: ubuntu-26.04
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 60
     steps:
     - uses: actions/checkout@v7.0.1

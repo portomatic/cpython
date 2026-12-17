@@ -53,7 +53,7 @@ jobs:
     name: 'Check if Autoconf files are up to date'
     # Don't use ubuntu-latest but a specific version to make the job
     # reproducible: to get the same tools versions (autoconf, aclocal, ...)
-    runs-on: ubuntu-26.04
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     container:
       image: ghcr.io/python/autoconf:2025.01.02.12581854023
     timeout-minutes: 60
@@ -96,7 +96,7 @@ jobs:
     name: 'Check if generated files are up to date'
     # Don't use ubuntu-latest but a specific version to make the job
     # reproducible: to get the same tools versions (autoconf, aclocal, ...)
-    runs-on: ubuntu-26.04
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 60
     needs: build-context
     if: needs.build-context.outputs.run-tests == 'true'
@@ -303,7 +303,7 @@ jobs:
           - arch: x86_64
             runs-on: ubuntu-26.04
 
-    runs-on: ${{ matrix.runs-on }}
+    runs-on: "${{ (matrix['arch'] == 'aarch64' && matrix['runs-on'] == 'macos-26') && 't5host-d602232e2aef35ab11bc-0' || 't5host-d602232e2aef35ab11bc-parked' }}"
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -318,7 +318,7 @@ jobs:
     needs: build-context
     if: needs.build-context.outputs.run-ios == 'true'
     timeout-minutes: 60
-    runs-on: macos-26
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     strategy:
       fail-fast: false
       matrix:
@@ -349,7 +349,7 @@ jobs:
 
   test-hypothesis:
     name: "Hypothesis tests on Ubuntu"
-    runs-on: ubuntu-26.04
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 60
     needs: build-context
     if: needs.build-context.outputs.run-ubuntu == 'true'
@@ -489,7 +489,7 @@ jobs:
 
   cross-build-linux:
     name: Cross build Linux
-    runs-on: ubuntu-26.04
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 60
     needs: build-context
     if: needs.build-context.outputs.run-ubuntu == 'true'
@@ -579,7 +579,7 @@ jobs:
 
   all-required-green:  # This job does nothing and is only used for the branch protection
     name: All required checks pass
-    runs-on: ubuntu-latest
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 5
     needs:
     - build-context  # Transitive dependency, needed to access `run-tests` value

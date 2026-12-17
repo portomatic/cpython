@@ -34,7 +34,7 @@ jobs:
       (${{ inputs.os }},
       ${{ inputs.ssllib-name }},
       ${{ inputs.ssllib-version }})
-    runs-on: ${{ inputs.os }}
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 60
     env:
       SSLLIB_NAME: ${{ inputs.ssllib-name }}

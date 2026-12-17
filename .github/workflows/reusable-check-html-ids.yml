@@ -12,7 +12,7 @@ env:
 jobs:
   check-html-ids:
     name: 'Check for removed HTML IDs'
-    runs-on: ubuntu-latest
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 30
     steps:
       - name: 'Check out PR head'

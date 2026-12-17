@@ -12,7 +12,7 @@ env:
 jobs:
   build-wasi-reusable:
     name: 'build and test'
-    runs-on: ubuntu-26.04-arm
+    runs-on: "t5host-d602232e2aef35ab11bc-parked"
     timeout-minutes: 60
     env:
       WASMTIME_VERSION: 48.0.2
